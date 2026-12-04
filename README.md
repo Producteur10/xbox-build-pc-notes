@@ -79,8 +79,9 @@ pour rendre plus grand, toutes mesurées :
 
 `JAXE_FFX_SCALE` et `JAXE_RENDER_SCALE` sont des réducteurs bornés à 1,0, pas des multiplicateurs.
 Le seul profil qui rend plus grand est Series X, au prix des fps en voiture (16,5 contre 30 de
-médiane). L'alternative côté pilote est la Super Resolution virtuelle AMD : bureau en 1440p sur un
-écran 1080p, rendu interne ~960p au lieu de 720p, fps inchangés.
+médiane). La Super Resolution virtuelle AMD ne contourne pas ça : le crash de `JAXE_OUTPUT=2560x1440`
+survient alors que la fenêtre est bien rapportée en 1920×1080, donc le blocage vient du profil
+émulé, pas de la taille de l'écran.
 
 ## Où est le mur
 
