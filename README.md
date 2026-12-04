@@ -76,6 +76,7 @@ pour rendre plus grand, toutes mesurées :
 | `JAXE_RENDER_SCALE=0.85` | accepté, **sans effet** : rendu toujours 1280×720 |
 | mod VI-Ultrawide chargé | chargé, **sans effet** sur la résolution interne |
 | `JAXE_OUTPUT=2560x1440` | crash au démarrage (le titre ne connaît que le mode de son profil) |
+| Profil **Series X** | rendu 1920×1080 → sortie 4K, image nettement plus nette, mais 9 304 draws : 155 ms par image, **6,4 fps** |
 
 `JAXE_FFX_SCALE` et `JAXE_RENDER_SCALE` sont des réducteurs bornés à 1,0, pas des multiplicateurs.
 Le seul profil qui rend plus grand est Series X, au prix des fps en voiture (16,5 contre 30 de
