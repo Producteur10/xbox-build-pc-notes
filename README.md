@@ -65,6 +65,23 @@ Avec Frame Gen activé dans jaxe : ~13,3 images réelles par seconde, **~28 imag
   de traduction. La préparation CPU monte à 110 ms par image sur 6 cœurs : le runtime est taillé
   pour un 16 cœurs, pas pour cette machine.
 
+## Netteté : la résolution interne est imposée par le profil
+
+Sur le profil Series S, le titre rend en 720p puis l'upscaler produit du 1080p. Quatre tentatives
+pour rendre plus grand, toutes mesurées :
+
+| Essai | Résultat |
+| --- | --- |
+| `JAXE_FFX_SCALE=1.0` | crash du titre au démarrage (avec et sans frame generation) |
+| `JAXE_RENDER_SCALE=0.85` | accepté, **sans effet** : rendu toujours 1280×720 |
+| mod VI-Ultrawide chargé | chargé, **sans effet** sur la résolution interne |
+| `JAXE_OUTPUT=2560x1440` | crash au démarrage (le titre ne connaît que le mode de son profil) |
+
+`JAXE_FFX_SCALE` et `JAXE_RENDER_SCALE` sont des réducteurs bornés à 1,0, pas des multiplicateurs.
+Le seul profil qui rend plus grand est Series X, au prix des fps en voiture (16,5 contre 30 de
+médiane). L'alternative côté pilote est la Super Resolution virtuelle AMD : bureau en 1440p sur un
+écran 1080p, rendu interne ~960p au lieu de 720p, fps inchangés.
+
 ## Où est le mur
 
 Le GPU ne travaille que 2 à 3 ms par image ; la préparation CPU en consomme 32 à 41, plus
