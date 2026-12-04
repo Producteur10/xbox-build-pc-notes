@@ -113,3 +113,4 @@ Les scripts sont en PowerShell 5.1, encodés UTF-8 avec BOM.
 Scripts sous MIT. Les moteurs cités (jaxe, VictoryX, AnyXboxX) ne sont pas distribués ici et
 appartiennent à leurs auteurs ; plusieurs ont déjà fait l'objet de retraits DMCA, ce dépôt ne les
 redistribue donc ni en binaire ni en source.
+| Profil **Series X** + exe LOD patché | refusé par le runtime : `FSR at 4K is unavailable for this retail game build` (build inconnue) |
