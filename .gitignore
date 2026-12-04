@@ -1,0 +1,6 @@
+﻿# logs, caches, binaires
+*.log
+*.zip
+*.exe
+*.dll
+cache/

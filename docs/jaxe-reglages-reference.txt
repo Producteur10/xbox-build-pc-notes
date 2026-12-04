@@ -1,0 +1,123 @@
+# Configuration de reference (jaxe v2026.12.01.1)
+# Machine mesuree : i5-12400F 12 threads / 32 Go / RX 7700 XT 12 Go / Windows 11.
+# Qualite Medium (auto pour 12 Go de VRAM), 1080p Series S, FSR 4, plafond 30 fps.
+#
+# Ce fichier est un instantane portable : les chemins de la machine d'origine ont ete retires
+# (le lanceur les deduit du dossier du runtime). Le fichier brut d'origine est conserve dans
+# jaxe-reglages-run-mesure.txt, a titre de preuve de mesure.
+#
+# Les lignes # sont ignorees. Format : CLE=VALEUR.
+
+# --- sortie et image ---
+JAXE_DISPLAY_MODE=1920x1080          # taille de la fenetre (le titre, lui, rend en 1080p Series S)
+JAXE_WINDOW_MODE=borderless
+JAXE_VSYNC=0
+JAXE_ALLOW_TEARING=1
+JAXE_FRAME_INTERVAL_MS=33.333        # plafond 30 fps ; 16.667 = non plafonne (instable)
+JAXE_FSR_PC=1                        # upscaler PC (FidelityFX) actif
+JAXE_FSR_4K=0                        # 0 obligatoire en Series S : sinon le titre sort au demarrage
+JAXE_FIDELITYFX_FRAMEGEN=0           # 1 = generation d'images (mettre 1 via -FrameGen)
+JAXE_FRAMEGEN_AHEAD=1
+JAXE_FRAMEGEN_HUDLESS=1              # l'interface n'est pas interpolee (moins de trainees sur le HUD)
+JAXE_SKIP_INTRO=0
+JAXE_PANEL=0                         # panneau de reglages in-game (F1) ; 0 = masque
+JAXE_KBM_PC=1                        # clavier/souris
+JAXE_LIGHT_PROBE=0
+
+# --- eclairage (rendu, pas performance) ---
+JAXE_AMBIENT=0.75                    # lumiere ambiante de substitution : 1.0 = +33 % dans les ombres
+JAXE_AMBIENT_AIR=1.5
+JAXE_AMBIENT_REFLECT=1
+JAXE_SCALAR_SPLITS=0
+
+# --- memoire texture / VRAM (palier Medium, 12 Go) ---
+JAXE_TEXTURE_MAX=1024                # Mo par texture
+JAXE_TEXTURE_ROOM_PERCENT=75         # marge gardee sous le budget VRAM de Windows
+JAXE_TEXTURE_KEEP_PERCENT=60
+JAXE_TEXTURE_NO_WAIT=1
+JAXE_TEXTURE_LOOK_MS=350
+JAXE_TEXTURE_AWAY_MS=10000
+JAXE_WAIT_RESIDENT=textures
+JAXE_SEGMENT_TIGHT=92
+JAXE_CARD_BUFFERS_MB=1024            # memoire carte pour les buffers du titre
+JAXE_CARD_BUFFERS_MIN_MB=1
+JAXE_CARD_WINDOWS_MB=768
+JAXE_CARD_WINDOWS_PERCENT=70
+JAXE_CARD_ROOM_FOR_TARGETS_MB=2560
+JAXE_CARD_WINDOW_IDLE_MS=30000       # copies non lues depuis 30 s = liberees
+JAXE_CARD_AWAKE=1
+JAXE_CARD_STEPS=2
+JAXE_CARD_REHASH_RUNS=1
+JAXE_VIEW_HEAP_BITS=22               # heap de descripteurs large : les scenes denses ne refusent plus de draws
+JAXE_RESIDENCY=1
+
+# --- memoire systeme / copies ---
+JAXE_FILE_PHYSICAL=0                 # 0 sur 32 Go ; 1 sous 24 Go (memoire du jeu adossee a un fichier SSD)
+JAXE_FILE_CACHE=1
+JAXE_MEMORY_MAP=0
+JAXE_STAGING_MAX_MB=96
+JAXE_STAGING_IDLE_MS=1000
+JAXE_STAGING_BAR=0
+JAXE_SEND_SPARE_MB=128               # garder 128 : plus petit = reallocation a chaque image
+JAXE_SCRATCH_SPARE_MB=128
+JAXE_READ_KEEP_MB=8
+JAXE_WINDOW_IDLE_MS=2000
+JAXE_WINDOW_KB=512
+JAXE_WINDOWS_BAR_MB=1024
+JAXE_LIST_IDLE_MOST=128
+JAXE_LIST_IDLE_TRIM_S=30
+JAXE_LATE_WAIT_LISTS=128
+JAXE_SNAPSHOT_POOL=24
+JAXE_KEEP_SHOWN=2
+JAXE_KEEP_FREED=0
+JAXE_HOLES_ONCE=30
+JAXE_BURY_LAG=4
+
+# --- buffers utilises sur place (le gros gain de temps par image) ---
+JAXE_PORT_CONSTANTS=1                # constantes lues sur la carte au lieu d'etre recopiees
+JAXE_PORT_ALL=1
+JAXE_PORT_CBV=1
+JAXE_PORT_DESCRIPTORS=1
+JAXE_PORT_JOURNAL=1
+JAXE_PORT_GUARD=1
+JAXE_WC_NO_BACK=1                    # les ecritures GPU restent sur la carte
+JAXE_WC_KEEP_STORES=1                # les stores CPU partent dword par dword (sinon maillages corrompus)
+JAXE_CLOSED_PLAN=1
+
+# --- threads (regles par nombre de threads CPU, valeurs pour 12) ---
+JAXE_THIN=1                          # traduction des listes
+JAXE_THIN_THREADS=6
+JAXE_LAND_THREADS=3
+JAXE_LAND_SKIP=1
+JAXE_JOIN_PARTS=16
+JAXE_JOIN_COPIES=1
+JAXE_JOIN_BARRIERS=1
+JAXE_RELAY=2
+JAXE_RELAY_COPY=1
+JAXE_WIDE_BACK=1
+JAXE_WIDE_SPIN=100
+JAXE_SUBMIT_FRAMES=1                 # <= 12 threads : 1 (plus = contention)
+JAXE_HELPER_PRIORITY=0               # <= 12 threads : priorite normale
+JAXE_MAP_THREADS=1
+JAXE_UP_QUEUE=1
+JAXE_UPLOAD_AHEAD=1
+JAXE_INDIRECT_WINDOW=0
+JAXE_INDIRECT_BATCH=1
+JAXE_SWEEP_ASYNC=1
+JAXE_FILL_TITLE=2                    # remplissage par le thread du titre
+JAXE_COMPUTE_WAIT_MS=5000
+JAXE_COMPUTE_LATE_WAIT_MS=400
+JAXE_FETCH_CHECK=1
+JAXE_PLACED_ORDER=1
+
+# --- shaders et pipelines ---
+JAXE_PIPELINE_WORKERS=3              # threads CPU / 4, borne 2..6
+JAXE_PIPELINE_BOOK=1
+JAXE_LIBRARY=1
+JAXE_LIBRARY_STORE_LATER=1
+JAXE_LIBRARY_SAVE_S=60
+JAXE_SKIP_PIPELINES=240cb516c1af0bc3 # un shader qui fait planter le pilote RDNA4 ; inoffensif ailleurs
+JAXE_SHOW_AFTER=1
+
+# --- journal ---
+JAXE_LOG=info
